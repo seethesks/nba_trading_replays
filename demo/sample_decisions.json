@@ -1,0 +1,89 @@
+{
+ "made_up_example": true,
+ "app": "game-replay",
+ "version": 1,
+ "run": "demo",
+ "game": {
+  "id": "401910053",
+  "date": "2026-11-29",
+  "away": "Phoenix Suns",
+  "home": "Utah Jazz",
+  "finished": true,
+  "score_at_end": "PHX 105 - UTA 112"
+ },
+ "practice_only": true,
+ "trades": [
+  {
+   "n": 1,
+   "when": "Q1 10:02, PHX 2 - UTA 6",
+   "market": "Utah wins",
+   "bet": "it happens",
+   "contracts": 50,
+   "reason": "Utah look hot",
+   "status": "sold",
+   "paid_cents": 43,
+   "got_cents": 71,
+   "closed_when": "Q4 7:29, PHX 85 - UTA 90",
+   "result_dollars": 14,
+   "flags": [
+    "early_big_swings"
+   ]
+  },
+  {
+   "n": 2,
+   "when": "Q1 9:10, PHX 4 - UTA 11",
+   "market": "Utah wins",
+   "bet": "it happens",
+   "contracts": 50,
+   "reason": "",
+   "status": "finished",
+   "paid_cents": 49,
+   "got_cents": 100,
+   "closed_when": "Q4 0.0, PHX 105 - UTA 112",
+   "result_dollars": 25.5,
+   "flags": [
+    "early_big_swings",
+    "no_reason_given"
+   ]
+  },
+  {
+   "n": 3,
+   "when": "Q1 8:36, PHX 8 - UTA 13",
+   "market": "Q1: Phoenix wins",
+   "bet": "it happens",
+   "contracts": 20,
+   "reason": "Phoenix always come back",
+   "status": "sold",
+   "paid_cents": 29,
+   "got_cents": 60,
+   "closed_when": "Q1 2:19, PHX 25 - UTA 23",
+   "result_dollars": 6.2,
+   "flags": [
+    "many_trades_quickly"
+   ]
+  },
+  {
+   "n": 4,
+   "when": "Q4 7:43, PHX 85 - UTA 87",
+   "market": "Phoenix wins by over 9.5 points",
+   "bet": "it happens",
+   "contracts": 100,
+   "reason": "so cheap",
+   "status": "finished",
+   "paid_cents": 6,
+   "got_cents": 0,
+   "closed_when": "Q4 0.0, PHX 105 - UTA 112",
+   "result_dollars": -6,
+   "flags": [
+    "almost_impossible"
+   ]
+  }
+ ],
+ "decided_not_to_trade": [
+  {
+   "when": "Q2 10:44, PHX 35 - UTA 33",
+   "reason": "too close to call"
+  }
+ ],
+ "total_dollars": 39.7
+}

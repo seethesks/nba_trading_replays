@@ -41,7 +41,7 @@ async function find(query) {
 }
 async function showFind() {
   stop(); G = null; $("find").hidden = false; $("replay").hidden = true;
-  try { const s = await api("api/saved"); $("savedBox").hidden = !s.length; listInto($("saved"), s); } catch (e) { $("findMsg").textContent = e.message; }
+  try { const s = await api("api/saved"); $("savedBox").hidden = !s.saved.length; listInto($("saved"), s.saved); $("demoBox").hidden = !s.demo.length; listInto($("demo"), s.demo); } catch (e) { $("findMsg").textContent = e.message; }
 }
 async function openGame(g) {
   const buttons = document.querySelectorAll(".games button"); buttons.forEach(b => b.disabled = true);

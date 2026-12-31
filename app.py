@@ -22,6 +22,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.join(HERE, "web")
 GAMES = os.path.join(HERE, "games")
+DEMO = os.path.join(HERE, "demo")          # one game that comes with the app, so it can be tried without downloading
 DECISIONS = os.path.join(HERE, "decisions")
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/"
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
@@ -174,9 +175,10 @@ def build_game(gid):
 
 def get_game(gid):
     path = os.path.join(GAMES, gid + ".json")
-    if os.path.exists(path):
-        with open(path, encoding="utf-8") as fh:
-            return json.load(fh)
+    for p in (path, os.path.join(DEMO, gid + ".json")):
+        if os.path.exists(p):
+            with open(p, encoding="utf-8") as fh:
+                return json.load(fh)
     game = build_game(gid)
     if game["markets"]:                          # without prices, ask again next time instead of keeping the gap
         write_json(path, game)
@@ -191,11 +193,11 @@ def write_json(path, data):
     os.replace(tmp, path)
 
 
-def saved_games():
+def saved_games(folder):
     out = []
-    for n in sorted(os.listdir(GAMES)) if os.path.isdir(GAMES) else []:
-        if n.endswith(".json"):
-            with open(os.path.join(GAMES, n), encoding="utf-8") as fh:
+    for n in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        if re.fullmatch(r"\d+\.json", n):
+            with open(os.path.join(folder, n), encoding="utf-8") as fh:
                 g = json.load(fh)
             out.append({k: g[k] for k in ("id", "date", "home", "away")})
     return sorted(out, key=lambda g: g["date"], reverse=True)
@@ -246,7 +248,7 @@ class Handler(BaseHTTPRequestHandler):
             with open(os.path.join(WEB, name), "rb") as fh:
                 return self.send(200, fh.read(), kind)
         if u.path == "/api/saved":
-            return self.send(200, saved_games())
+            return self.send(200, {"saved": saved_games(GAMES), "demo": saved_games(DEMO)})
         if u.path == "/api/games":
             if re.fullmatch(r"\d{4}-\d\d-\d\d", q.get("date", "")):
                 return self.send(200, list_games(date=q["date"]))

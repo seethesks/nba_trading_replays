@@ -43,7 +43,8 @@ class Build(unittest.TestCase):
 class Server(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        self.old = app.fetch_json, app.GAMES, app.DECISIONS
+        self.old = app.fetch_json, app.GAMES, app.DECISIONS, app.DEMO
+        app.DEMO = os.path.join(self.tmp.name, "demo")
         self.seen = []
         app.fetch_json, app.GAMES, app.DECISIONS = M.fetch(seen=self.seen), os.path.join(self.tmp.name, "games"), os.path.join(self.tmp.name, "decisions")
         self.srv = app.ThreadingHTTPServer(("127.0.0.1", 0), app.Handler)
@@ -52,7 +53,7 @@ class Server(unittest.TestCase):
     def tearDown(self):
         self.srv.shutdown()
         self.srv.server_close()
-        app.fetch_json, app.GAMES, app.DECISIONS = self.old
+        app.fetch_json, app.GAMES, app.DECISIONS, app.DEMO = self.old
         self.tmp.cleanup()
 
     def ask(self, method, path, body=None, **headers):
@@ -68,7 +69,15 @@ class Server(unittest.TestCase):
         n = len(self.seen)
         self.assertEqual(self.ask("GET", "/api/game?id=401000001")[0], 200)
         self.assertEqual(len(self.seen), n)
-        self.assertEqual(json.loads(self.ask("GET", "/api/saved")[1])[0]["home"], "Utah Jazz")
+        self.assertEqual(json.loads(self.ask("GET", "/api/saved")[1])["saved"][0]["home"], "Utah Jazz")
+
+    def test_the_demo_game_opens_without_the_internet(self):
+        app.DEMO = self.old[3]
+        demo = json.loads(self.ask("GET", "/api/saved")[1])["demo"]
+        self.assertEqual(len(demo), 1)                     # the sample decisions file is not listed as a game
+        status, body = self.ask("GET", "/api/game?id=" + demo[0]["id"])
+        self.assertEqual((status, self.seen), (200, []))
+        self.assertGreater(len(json.loads(body)["markets"]), 100)
 
     def test_save_decisions(self):
         ok = {"Content_Type": "application/json"}

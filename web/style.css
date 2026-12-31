@@ -10,6 +10,7 @@ h1 { font-size: 22px; margin: 8px 0 4px; } h2 { font-size: 15px; margin: 0 0 8px
 .note { color: var(--muted); font-size: 13px; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; min-width: 0; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.demo { margin-bottom: 14px; } .demo .games { margin: 0; } .demo li { border: 0; } .demo p { margin: 0; }
 .grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; }
 label { display: block; font-size: 13px; color: var(--muted); margin-top: 8px; } .inline { display: inline-flex; gap: 6px; align-items: center; margin: 0; } .inline select, .inline input { width: auto; }
 input, select, textarea { width: 100%; padding: 7px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font: inherit; }

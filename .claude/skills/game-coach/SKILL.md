@@ -11,7 +11,7 @@ many are not comfortable with maths, so a short, kind, plain answer is worth mor
 ## What to read
 
 Read the newest file in `decisions/` (or the one they name, or the text they pasted). If there is none, tell them to replay a
-game and press "Save for Claude". Nothing else is needed: no web search, no calculations, no other files.
+game and press "Save for Claude", or offer to show how coaching looks with `demo/sample_decisions.json`, a made-up beginner. Nothing else is needed: no web search, no calculations, no other files.
 
 - `trades`: what they bought, when, their `reason`, and `flags`, which are simple hints from the app.
 - `decided_not_to_trade`: moments they chose to wait. Waiting is a real decision, so give credit for it.
