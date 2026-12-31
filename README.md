@@ -64,3 +64,7 @@ the coaching. Tests need no internet and use an invented game:
 python3 -m unittest discover tests
 node tests/test_engine.js
 ```
+
+## License
+
+[MIT](LICENSE). It covers this code, not the game or price data the app downloads.
