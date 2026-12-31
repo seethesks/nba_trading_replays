@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Replay</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><button id="home" class="brand">Game Replay</button><span class="note">Practice on past NBA games. No real money, no real orders.</span></header>
+<main>
+<section id="find">
+  <h1>Pick a past game</h1>
+  <p>You see the game one play at a time, with the prices people were trading at. Decide what you would have done, then find out.</p>
+  <div class="cards">
+    <form id="byTeam" class="card"><h2>By team</h2>
+      <label for="team">Team</label><select id="team"></select>
+      <label for="season">Season</label><select id="season"></select>
+      <button class="primary">Find games</button></form>
+    <form id="byDate" class="card"><h2>By date</h2>
+      <label for="date">Game date (US)</label><input id="date" type="date" required>
+      <button class="primary">Find games</button></form>
+  </div>
+  <p id="findMsg" role="status"></p>
+  <ul id="games" class="games"></ul>
+  <div id="savedBox" hidden><h2>Already on this computer</h2><ul id="saved" class="games"></ul></div>
+</section>
+
+<section id="replay" hidden>
+  <div class="card board">
+    <div class="team"><span id="an"></span><b id="as">0</b></div>
+    <div class="clock"><b id="clk"></b><span id="per" class="note"></span></div>
+    <div class="team"><b id="hs">0</b><span id="hn"></span></div>
+    <div class="controls">
+      <button id="play" class="primary">Play</button>
+      <label class="inline">Speed <select id="speed"><option value="10">10x</option><option value="30" selected>30x</option><option value="60">60x</option><option value="120">120x</option></select></label>
+      <button data-go="play">Next play</button><button data-go="score">Next score</button><button data-go="min">+1 minute</button><button data-go="period">Next quarter</button>
+    </div>
+  </div>
+  <p id="msg" role="status"></p>
+  <div id="end" class="card" hidden></div>
+  <div class="grid">
+    <div class="card">
+      <div id="tabs" class="tabs"></div>
+      <p class="note">A price of 60¢ means people think it is about 60% likely. If you are right you get 100¢, if not you get 0¢.</p>
+      <div class="scroll"><table id="mk"><thead><tr><th>What has to happen</th><th class="num">Buy Yes</th><th class="num">Buy No</th></tr></thead><tbody></tbody></table></div>
+      <label class="inline note"><input type="checkbox" id="all"> Show very unlikely and very likely lines too</label>
+      <h2 id="ct"></h2>
+      <div id="chart"></div>
+    </div>
+    <div class="card">
+      <h2>Your decision</h2>
+      <form id="order">
+        <p id="pick" class="pick">Choose a price in the table.</p>
+        <div class="row">
+          <div><label for="qty">Contracts</label><input id="qty" type="number" min="1" step="1" value="10"></div>
+          <div><label for="max">Pay at most (¢)</label><input id="max" type="number" min="1" max="99" step="0.1" placeholder="any"></div>
+          <div><label for="goal">Sell when it reaches (¢)</label><input id="goal" type="number" min="1" max="99" step="0.1" placeholder="hold"></div>
+        </div>
+        <label for="why">Why?</label><textarea id="why" rows="2" maxlength="500" placeholder="One sentence in your own words"></textarea>
+        <div class="btns"><button class="primary" id="buy">Buy</button><button type="button" id="pass">I would not trade here</button></div>
+        <p class="note">Orders are filled at the next minute's price, not the one on screen. Fees are not included.</p>
+      </form>
+      <h2>Your positions <span id="tot"></span></h2>
+      <div class="scroll"><table id="pos"><tbody></tbody></table></div>
+    </div>
+    <div class="card"><h2>Play by play</h2><ol id="feed" class="feed"></ol></div>
+    <div class="card">
+      <h2>Your decisions so far</h2><ol id="log" class="feed"></ol>
+      <div class="btns"><button id="save">Save for Claude</button><button id="copy">Copy for Claude</button><button id="again">Start this game again</button></div>
+      <p id="saveMsg" class="note" role="status">When you are done, save your decisions and ask Claude to coach you. The README shows how.</p>
+    </div>
+  </div>
+</section>
+</main>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
